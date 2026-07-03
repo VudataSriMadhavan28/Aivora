@@ -1,8 +1,9 @@
-import { ClerkProvider } from "@clerk/nextjs";
 import type { Metadata } from "next";
+import { ClerkProvider } from "@clerk/nextjs";
 import { Geist, Geist_Mono, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
+import { Toaster } from "@/components/ui/sonner";
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
@@ -38,12 +39,12 @@ export default function RootLayout({
           "antialiased",
           geistSans.variable,
           geistMono.variable,
-          "font-mono",
           jetbrainsMono.variable
         )}
       >
-        <body className="min-h-full flex flex-col">
+        <body className="min-h-full flex flex-col font-mono">
           {children}
+          <Toaster richColors position="top-right" />
         </body>
       </html>
     </ClerkProvider>
