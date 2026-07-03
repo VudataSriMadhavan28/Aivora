@@ -1,9 +1,13 @@
+import WelcomeCard from "@/components/dashboard/WelcomeCard";
+import StatsCards from "@/components/dashboard/StatsCards";
+import RecentActivity from "@/components/dashboard/RecentActivity";
+
 export default function DashboardPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center">
-      <h1 className="text-4xl font-bold">
-        Dashboard Coming Soon 🚀
-      </h1>
-    </div>
+    <>
+      <WelcomeCard />
+      <StatsCards />
+      <RecentActivity />
+    </>
   );
 }
