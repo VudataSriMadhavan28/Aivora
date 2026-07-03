@@ -1,9 +1,9 @@
 import { CheckCircle2 } from "lucide-react";
 
 const activities = [
-  "Sales AI responded to 42 customers",
-  "Marketing AI created a campaign",
+  "Sales AI qualified 42 new leads",
   "Support AI resolved 18 tickets",
+  "Marketing AI created a campaign",
   "HR AI screened 25 resumes",
 ];
 
@@ -15,13 +15,14 @@ export default function RecentActivity() {
       </h2>
 
       <div className="mt-6 space-y-4">
-        {activities.map((activity) => (
+        {activities.map((item) => (
           <div
-            key={activity}
-            className="flex items-center gap-3 rounded-xl border p-4"
+            key={item}
+            className="flex items-center gap-4 rounded-xl border p-4"
           >
             <CheckCircle2 className="text-green-500" />
-            <span>{activity}</span>
+
+            <span>{item}</span>
           </div>
         ))}
       </div>

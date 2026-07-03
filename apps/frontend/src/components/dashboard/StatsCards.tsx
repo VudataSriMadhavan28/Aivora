@@ -1,39 +1,54 @@
-import { Bot, Workflow, DollarSign } from "lucide-react";
+import {
+  Bot,
+  Workflow,
+  DollarSign,
+  Activity,
+} from "lucide-react";
 
 const stats = [
   {
     title: "AI Employees",
     value: "12",
     icon: Bot,
-    color: "bg-indigo-100 text-indigo-600",
+    color: "text-indigo-600",
+    bg: "bg-indigo-100",
   },
   {
-    title: "Active Workflows",
+    title: "Workflows",
     value: "8",
     icon: Workflow,
-    color: "bg-violet-100 text-violet-600",
+    color: "text-violet-600",
+    bg: "bg-violet-100",
   },
   {
-    title: "Monthly Revenue",
+    title: "Revenue",
     value: "$12.4K",
     icon: DollarSign,
-    color: "bg-green-100 text-green-600",
+    color: "text-green-600",
+    bg: "bg-green-100",
+  },
+  {
+    title: "Tasks Today",
+    value: "438",
+    icon: Activity,
+    color: "text-orange-600",
+    bg: "bg-orange-100",
   },
 ];
 
 export default function StatsCards() {
   return (
-    <div className="mt-8 grid gap-6 md:grid-cols-3">
+    <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
       {stats.map((item) => {
         const Icon = item.icon;
 
         return (
           <div
             key={item.title}
-            className="rounded-2xl bg-white p-6 shadow-sm"
+            className="rounded-2xl bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
           >
-            <div className={`inline-flex rounded-xl p-3 ${item.color}`}>
-              <Icon />
+            <div className={`inline-flex rounded-xl p-3 ${item.bg}`}>
+              <Icon className={item.color} />
             </div>
 
             <p className="mt-4 text-slate-500">
