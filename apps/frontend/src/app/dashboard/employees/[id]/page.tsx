@@ -25,12 +25,14 @@ export default async function EmployeeDetailsPage({ params }: Props) {
   return (
     <div className="mx-auto max-w-4xl">
       <div className="rounded-2xl border bg-white p-8 shadow-sm">
+        {/* Header */}
         <h1 className="text-4xl font-bold">{employee.name}</h1>
 
         <p className="mt-2 text-lg text-slate-500">
           {employee.role}
         </p>
 
+        {/* Employee Info */}
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           <div className="rounded-xl border p-5">
             <h3 className="text-sm font-medium text-slate-500">
@@ -59,6 +61,7 @@ export default async function EmployeeDetailsPage({ params }: Props) {
           </div>
         </div>
 
+        {/* Action Buttons */}
         <div className="mt-10 flex flex-wrap gap-4">
           <Link
             href={`/dashboard/employees/${employee.id}/brain`}
@@ -68,10 +71,17 @@ export default async function EmployeeDetailsPage({ params }: Props) {
           </Link>
 
           <Link
+            href={`/dashboard/employees/${employee.id}/chat`}
+            className="rounded-xl bg-emerald-600 px-5 py-3 text-white transition hover:bg-emerald-700"
+          >
+            💬 Chat
+          </Link>
+
+          <Link
             href={`/dashboard/employees/${employee.id}/edit`}
             className="rounded-xl bg-indigo-600 px-5 py-3 text-white transition hover:bg-indigo-700"
           >
-            Edit
+            ✏️ Edit
           </Link>
 
           <DeleteEmployeeButton id={employee.id} />
@@ -80,7 +90,7 @@ export default async function EmployeeDetailsPage({ params }: Props) {
             href="/dashboard/employees"
             className="rounded-xl border border-slate-300 px-5 py-3 transition hover:bg-slate-100"
           >
-            Back
+            ⬅ Back
           </Link>
         </div>
       </div>
