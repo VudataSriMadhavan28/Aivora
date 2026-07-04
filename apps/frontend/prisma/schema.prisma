@@ -8,10 +8,15 @@ datasource db {
 }
 
 model Employee {
-  id        String   @id @default(cuid())
-  name      String
-  role      String
-  model     String
-  status    String   @default("Active")
-  createdAt DateTime @default(now())
+  id             String   @id @default(cuid())
+  name           String
+  role           String
+  model          String
+  status         String   @default("Active")
+
+  systemPrompt   String?  @db.Text
+  temperature    Float    @default(0.7)
+  memoryEnabled  Boolean  @default(true)
+
+  createdAt      DateTime @default(now())
 }
