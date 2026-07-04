@@ -1,7 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
-import ChatWindow from "@/components/dashboard/chat/ChatWindow";
-import ChatInput from "@/components/dashboard/chat/ChatInput";
+import Chat from "@/components/dashboard/chat/Chat";
 
 type Props = {
   params: Promise<{
@@ -23,7 +22,7 @@ export default async function ChatPage({ params }: Props) {
   }
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8">
+    <div className="mx-auto max-w-5xl space-y-8">
       {/* Header */}
       <div>
         <h1 className="text-4xl font-bold">
@@ -31,28 +30,37 @@ export default async function ChatPage({ params }: Props) {
         </h1>
 
         <p className="mt-2 text-muted-foreground">
-          Start a conversation with your AI employee.
+          Talk to your AI employee powered by Gemini.
         </p>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border bg-white shadow-sm">
-        {/* Chat Header */}
-        <div className="border-b bg-slate-50 px-6 py-4">
-          <h2 className="text-xl font-semibold">
-            {employee.name}
-          </h2>
+      {/* Employee Info */}
+      <div className="rounded-2xl border bg-white p-6 shadow-sm">
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="text-2xl font-semibold">
+              {employee.name}
+            </h2>
 
-          <p className="text-sm text-slate-500">
-            {employee.role}
-          </p>
+            <p className="text-slate-500">
+              {employee.role}
+            </p>
+          </div>
+
+          <div className="text-right">
+            <p className="text-sm text-slate-500">
+              Model
+            </p>
+
+            <p className="font-medium">
+              {employee.model}
+            </p>
+          </div>
         </div>
-
-        {/* Messages */}
-        <ChatWindow />
-
-        {/* Input */}
-        <ChatInput />
       </div>
+
+      {/* Chat */}
+      <Chat employeeId={employee.id} />
     </div>
   );
 }

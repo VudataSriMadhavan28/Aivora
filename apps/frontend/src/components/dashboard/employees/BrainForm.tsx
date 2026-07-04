@@ -19,13 +19,18 @@ export default function BrainForm({ employee }: Props) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
-  const [model, setModel] = useState(employee.model);
+  const [model, setModel] = useState(
+    employee.model || "gemini-2.5-flash"
+  );
+
   const [temperature, setTemperature] = useState(
     employee.temperature ?? 0.7
   );
+
   const [memoryEnabled, setMemoryEnabled] = useState(
     employee.memoryEnabled ?? true
   );
+
   const [systemPrompt, setSystemPrompt] = useState(
     employee.systemPrompt ?? ""
   );
@@ -64,10 +69,13 @@ export default function BrainForm({ employee }: Props) {
           onChange={(e) => setModel(e.target.value)}
           className="w-full rounded-lg border p-3"
         >
-          <option value="GPT-5">GPT-5</option>
-          <option value="Gemini 2.5 Pro">Gemini 2.5 Pro</option>
-          <option value="Claude Sonnet 4">Claude Sonnet 4</option>
-          <option value="Grok">Grok</option>
+          <option value="gemini-2.5-flash">
+            Gemini 2.5 Flash (Fast)
+          </option>
+
+          <option value="gemini-2.5-pro">
+            Gemini 2.5 Pro (Powerful)
+          </option>
         </select>
       </div>
 
@@ -90,13 +98,14 @@ export default function BrainForm({ employee }: Props) {
         />
 
         <p className="mt-2 text-sm text-slate-500">
-          {temperature}
+          Current: <strong>{temperature}</strong>
         </p>
       </div>
 
       {/* Memory */}
       <div className="flex items-center gap-3">
         <input
+          id="memory"
           type="checkbox"
           checked={memoryEnabled}
           onChange={(e) =>
@@ -104,7 +113,9 @@ export default function BrainForm({ employee }: Props) {
           }
         />
 
-        <label>Enable Conversation Memory</label>
+        <label htmlFor="memory">
+          Enable Conversation Memory
+        </label>
       </div>
 
       {/* System Prompt */}
@@ -119,17 +130,17 @@ export default function BrainForm({ employee }: Props) {
           onChange={(e) =>
             setSystemPrompt(e.target.value)
           }
-          placeholder="Describe how this AI employee should behave..."
+          placeholder="Example: You are an expert sales assistant. Always answer professionally and briefly."
           className="w-full rounded-lg border p-4"
         />
       </div>
 
-      {/* Save Button */}
+      {/* Save */}
       <button
         type="button"
         onClick={handleSave}
         disabled={isPending}
-        className="rounded-xl bg-indigo-600 px-6 py-3 text-white hover:bg-indigo-700 disabled:opacity-50"
+        className="rounded-xl bg-indigo-600 px-6 py-3 text-white transition hover:bg-indigo-700 disabled:opacity-50"
       >
         {isPending ? "Saving..." : "Save Configuration"}
       </button>

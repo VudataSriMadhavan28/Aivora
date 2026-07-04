@@ -13,10 +13,8 @@ model Employee {
   role           String
   model          String
   status         String   @default("Active")
-
-  systemPrompt   String?  @db.Text
+  systemPrompt   String?
   temperature    Float    @default(0.7)
   memoryEnabled  Boolean  @default(true)
-
   createdAt      DateTime @default(now())
 }

@@ -5,25 +5,36 @@ const ai = new GoogleGenAI({
 });
 
 type GenerateResponseParams = {
+  model: string;
   systemPrompt: string;
   userMessage: string;
   temperature: number;
 };
 
 export async function generateGeminiResponse({
+  model,
   systemPrompt,
   userMessage,
   temperature,
 }: GenerateResponseParams) {
   const response = await ai.models.generateContent({
-    model: "gemini-2.5-flash",
-    contents: `${systemPrompt}
+    model: model.trim().toLowerCase(),
+    contents: [
+      {
+        role: "user",
+        parts: [
+          {
+            text: `${systemPrompt}
 
 User: ${userMessage}`,
+          },
+        ],
+      },
+    ],
     config: {
       temperature,
     },
   });
 
-  return response.text ?? "Sorry, I couldn't generate a response.";
+  return response.text ?? "No response.";
 }

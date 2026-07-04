@@ -1,14 +1,17 @@
 import { NextResponse } from "next/server";
-import { generateGeminiResponse } from "@/ai/providers/gemini";
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY!,
+});
 
 export async function GET() {
-  const reply = await generateGeminiResponse({
-    systemPrompt: "You are a friendly AI assistant.",
-    userMessage: "Introduce yourself in one sentence.",
-    temperature: 0.7,
+  const response = await ai.models.generateContent({
+    model: "gemini-2.5-flash",
+    contents: "Say hello in one sentence.",
   });
 
   return NextResponse.json({
-    reply,
+    reply: response.text,
   });
 }
