@@ -6,7 +6,7 @@ type EmployeeCardProps = {
   name: string;
   role: string;
   model: string;
-  status: "Active" | "Paused";
+  status: string;
 };
 
 export default function EmployeeCard({
