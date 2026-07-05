@@ -1,40 +1,62 @@
-import { Plus, Bot, Workflow } from "lucide-react";
-
-const actions = [
-  {
-    title: "Create AI Employee",
-    icon: Bot,
-  },
-  {
-    title: "New Workflow",
-    icon: Workflow,
-  },
-  {
-    title: "Add Integration",
-    icon: Plus,
-  },
-];
+import Link from "next/link";
+import {
+  Plus,
+  Mail,
+  FileText,
+  BarChart3,
+} from "lucide-react";
 
 export default function QuickActions() {
+  const actions = [
+    {
+      title: "Create AI Employee",
+      href: "/dashboard/employees/new",
+      icon: <Plus size={24} />,
+    },
+    {
+      title: "Email Writer",
+      href: "/dashboard/employees",
+      icon: <Mail size={24} />,
+    },
+    {
+      title: "Quotation Generator",
+      href: "/dashboard/employees",
+      icon: <FileText size={24} />,
+    },
+    {
+      title: "Sales Reports",
+      href: "/dashboard/employees",
+      icon: <BarChart3 size={24} />,
+    },
+  ];
+
   return (
-    <div className="mt-8 rounded-2xl bg-white p-6 shadow-sm">
-      <h2 className="text-2xl font-bold">Quick Actions</h2>
+    <div className="rounded-2xl border bg-white p-6 shadow-sm">
 
-      <div className="mt-6 grid gap-4 md:grid-cols-3">
-        {actions.map((action) => {
-          const Icon = action.icon;
+      <h2 className="mb-6 text-2xl font-bold">
+        ⚡ Quick Actions
+      </h2>
 
-          return (
-            <button
-              key={action.title}
-              className="flex items-center gap-3 rounded-xl border p-5 transition hover:border-indigo-500 hover:bg-indigo-50"
-            >
-              <Icon className="text-indigo-600" />
-              <span>{action.title}</span>
-            </button>
-          );
-        })}
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+
+        {actions.map((action) => (
+          <Link
+            key={action.title}
+            href={action.href}
+            className="group flex flex-col items-center rounded-2xl border p-6 transition-all hover:-translate-y-1 hover:border-indigo-500 hover:bg-indigo-50 hover:shadow-lg"
+          >
+            <div className="mb-4 rounded-2xl bg-indigo-100 p-4 text-indigo-600 transition group-hover:scale-110">
+              {action.icon}
+            </div>
+
+            <span className="text-center font-semibold">
+              {action.title}
+            </span>
+          </Link>
+        ))}
+
       </div>
+
     </div>
   );
 }
