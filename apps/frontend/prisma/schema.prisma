@@ -8,13 +8,31 @@ datasource db {
 }
 
 model Employee {
-  id             String   @id @default(cuid())
-  name           String
+  id            String         @id @default(cuid())
+  name          String
+  role          String
+  model         String
+  status        String         @default("Active")
+  createdAt     DateTime       @default(now())
+  memoryEnabled Boolean        @default(true)
+  systemPrompt  String?
+  temperature   Float          @default(0.7)
+  conversations Conversation[]
+}
+
+model Conversation {
+  id         String    @id @default(cuid())
+  employeeId String
+  createdAt  DateTime  @default(now())
+  employee   Employee  @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  messages   Message[]
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String
   role           String
-  model          String
-  status         String   @default("Active")
-  systemPrompt   String?
-  temperature    Float    @default(0.7)
-  memoryEnabled  Boolean  @default(true)
-  createdAt      DateTime @default(now())
+  content        String
+  createdAt      DateTime     @default(now())
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
 }

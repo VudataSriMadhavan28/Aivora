@@ -1,21 +1,15 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
-import { generateGeminiResponse } from "@/ai/providers/gemini";
+import { generateResponse } from "@/ai/services/generateResponse";
+import { createConversation } from "./chat/createConversation";
+import { saveMessage } from "./chat/saveMessage";
+import { getConversation } from "./chat/getConversation";
+import { ChatMessage } from "@/types/chat";
 
 type SendMessageInput = {
   employeeId: string;
   message: string;
-};
-
-const modelMap: Record<string, string> = {
-  // Display names
-  "Gemini 2.5 Flash": "gemini-2.5-flash",
-  "Gemini 2.5 Pro": "gemini-2.5-pro",
-
-  // API model IDs
-  "gemini-2.5-flash": "gemini-2.5-flash",
-  "gemini-2.5-pro": "gemini-2.5-pro",
 };
 
 export async function sendMessage({
@@ -32,16 +26,40 @@ export async function sendMessage({
     throw new Error("Employee not found");
   }
 
-  const model =
-    modelMap[employee.model.trim()] ?? "gemini-2.5-flash";
+  // Create or get conversation
+  const conversation = await createConversation(employeeId);
 
-  const reply = await generateGeminiResponse({
-    model,
+  // Save user message
+  await saveMessage({
+    conversationId: conversation.id,
+    role: "user",
+    content: message,
+  });
+
+  // Get latest conversation including all previous messages
+  const latestConversation = await getConversation(employeeId);
+
+  const messages: ChatMessage[] =
+    latestConversation?.messages.map((msg) => ({
+      role: msg.role as "user" | "assistant",
+      content: msg.content,
+    })) ?? [];
+
+  // Generate AI response
+  const reply = await generateResponse({
+    model: employee.model,
     systemPrompt:
       employee.systemPrompt ??
       "You are a helpful AI assistant.",
-    userMessage: message,
+    messages,
     temperature: employee.temperature ?? 0.7,
+  });
+
+  // Save AI response
+  await saveMessage({
+    conversationId: conversation.id,
+    role: "assistant",
+    content: reply,
   });
 
   return reply;

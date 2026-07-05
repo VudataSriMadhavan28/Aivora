@@ -1,11 +1,17 @@
 import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
 import Chat from "@/components/dashboard/chat/Chat";
+import { getConversation } from "@/actions/chat/getConversation";
 
 type Props = {
   params: Promise<{
     id: string;
   }>;
+};
+
+type ChatMessage = {
+  role: "user" | "assistant";
+  content: string;
 };
 
 export default async function ChatPage({ params }: Props) {
@@ -21,6 +27,18 @@ export default async function ChatPage({ params }: Props) {
     notFound();
   }
 
+  // Load conversation
+  const conversation = await getConversation(employee.id);
+
+  const messages: ChatMessage[] =
+    conversation?.messages.map((message) => ({
+      role:
+        message.role === "user"
+          ? "user"
+          : "assistant",
+      content: message.content,
+    })) ?? [];
+
   return (
     <div className="mx-auto max-w-5xl space-y-8">
       {/* Header */}
@@ -34,7 +52,7 @@ export default async function ChatPage({ params }: Props) {
         </p>
       </div>
 
-      {/* Employee Info */}
+      {/* Employee Card */}
       <div className="rounded-2xl border bg-white p-6 shadow-sm">
         <div className="flex items-center justify-between">
           <div>
@@ -60,7 +78,10 @@ export default async function ChatPage({ params }: Props) {
       </div>
 
       {/* Chat */}
-      <Chat employeeId={employee.id} />
+      <Chat
+        employeeId={employee.id}
+        initialMessages={messages}
+      />
     </div>
   );
 }

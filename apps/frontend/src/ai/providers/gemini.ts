@@ -1,4 +1,5 @@
 import { GoogleGenAI } from "@google/genai";
+import { ChatMessage } from "@/types/chat";
 
 const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY!,
@@ -7,34 +8,29 @@ const ai = new GoogleGenAI({
 type GenerateResponseParams = {
   model: string;
   systemPrompt: string;
-  userMessage: string;
+  messages: ChatMessage[];
   temperature: number;
 };
 
 export async function generateGeminiResponse({
   model,
   systemPrompt,
-  userMessage,
+  messages,
   temperature,
 }: GenerateResponseParams) {
-  const response = await ai.models.generateContent({
-    model: model.trim().toLowerCase(),
-    contents: [
-      {
-        role: "user",
-        parts: [
-          {
-            text: `${systemPrompt}
+  const contents = messages.map((message) => ({
+    role: message.role === "assistant" ? "model" : "user",
+    parts: [{ text: message.content }],
+  }));
 
-User: ${userMessage}`,
-          },
-        ],
-      },
-    ],
+  const response = await ai.models.generateContent({
+    model,
+    contents,
     config: {
+      systemInstruction: systemPrompt,
       temperature,
     },
   });
 
-  return response.text ?? "No response.";
+  return response.text ?? "Sorry, I couldn't generate a response.";
 }
